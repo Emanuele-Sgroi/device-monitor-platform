@@ -2,7 +2,9 @@ using DeviceMonitor.Api.Endpoints;
 using DeviceMonitor.Application.Devices;
 using DeviceMonitor.Application.Sites;
 using DeviceMonitor.Infrastructure.Devices;
+using DeviceMonitor.Infrastructure.Persistence;
 using DeviceMonitor.Infrastructure.Sites;
+using Microsoft.EntityFrameworkCore;
 
 var builder = WebApplication.CreateBuilder(args);
 
@@ -12,6 +14,10 @@ builder.Services.AddOpenApi();
 
 builder.Services.AddSingleton<IDeviceRepository, InMemoryDeviceRepository>();
 builder.Services.AddSingleton<ISiteRepository, InMemorySiteRepository>();
+
+builder.Services.AddDbContext<AppDbContext>(options =>
+    options.UseNpgsql(builder.Configuration.GetConnectionString("Postgres"))
+        .UseSnakeCaseNamingConvention());
 
 var app = builder.Build();
 
