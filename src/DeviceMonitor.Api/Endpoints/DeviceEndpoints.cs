@@ -9,20 +9,20 @@ public static class DeviceEndpoints
     {
         var group = app.MapGroup("/devices");
 
-        group.MapGet("/", (bool? online, IDeviceRepository repository) =>
+        group.MapGet("/", async (bool? online, IDeviceRepository repository) =>
         {
-            return repository.GetAll(online);
+            return await repository.GetAllAsync(online);
         });
 
-        group.MapGet("/{id:int}", (int id, IDeviceRepository repository) =>
+        group.MapGet("/{id:int}", async (int id, IDeviceRepository repository) =>
         {
-            var device = repository.GetById(id);
+            var device = await repository.GetByIdAsync(id);
             return device is null ? Results.NotFound() : Results.Ok(device);
         });
 
-        group.MapPost("/", (Device device, IDeviceRepository repository) =>
+        group.MapPost("/", async (Device device, IDeviceRepository repository) =>
         {
-            var created = repository.Add(device);
+            var created = await repository.AddAsync(device);
             return Results.Created($"/devices/{created.Id}", created);
         });
     }
