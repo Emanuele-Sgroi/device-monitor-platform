@@ -1,6 +1,7 @@
 using DeviceMonitor.Api.Endpoints;
 using DeviceMonitor.Application.Devices;
 using DeviceMonitor.Application.Sites;
+using DeviceMonitor.Infrastructure;
 using DeviceMonitor.Infrastructure.Devices;
 using DeviceMonitor.Infrastructure.Persistence;
 using DeviceMonitor.Infrastructure.Sites;
@@ -12,12 +13,7 @@ var builder = WebApplication.CreateBuilder(args);
 // Learn more about configuring OpenAPI at https://aka.ms/aspnet/openapi
 builder.Services.AddOpenApi();
 
-builder.Services.AddSingleton<IDeviceRepository, InMemoryDeviceRepository>();
-builder.Services.AddSingleton<ISiteRepository, InMemorySiteRepository>();
-
-builder.Services.AddDbContext<AppDbContext>(options =>
-    options.UseNpgsql(builder.Configuration.GetConnectionString("Postgres"))
-        .UseSnakeCaseNamingConvention());
+builder.Services.AddInfrastructure(builder.Configuration);
 
 var app = builder.Build();
 

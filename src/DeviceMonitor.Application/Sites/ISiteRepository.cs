@@ -4,7 +4,7 @@ namespace DeviceMonitor.Application.Sites;
 
 public interface ISiteRepository
 {
-    IReadOnlyList<Site> GetAll(string? city);
-    Site? GetById(int id);
-    Site Add(Site site);
+    Task<IReadOnlyList<Site>> GetAllAsync(string? city);
+    Task<Site?> GetByIdAsync(int id);
+    Task<Site> AddAsync(Site site);
 }

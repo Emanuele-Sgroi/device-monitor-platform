@@ -9,20 +9,20 @@ public static class SiteEndpoints
     {
         var group = app.MapGroup("/sites");
         
-        group.MapGet("/", (string? city, ISiteRepository repository) =>
+        group.MapGet("/", async (string? city, ISiteRepository repository) =>
         {
-            return repository.GetAll(city);
+            return await repository.GetAllAsync(city);
         });
 
-        group.MapGet("/{id:int}", (int id, ISiteRepository repository) =>
+        group.MapGet("/{id:int}", async (int id, ISiteRepository repository) =>
         {
-            var site = repository.GetById(id);
+            var site = await repository.GetByIdAsync(id);
             return site is null ? Results.NotFound() : Results.Ok(site);
         });
 
-        group.MapPost("/", (Site site, ISiteRepository repository) =>
+        group.MapPost("/", async (Site site, ISiteRepository repository) =>
         {
-            var created = repository.Add(site);
+            var created = await repository.AddAsync(site);
             return Results.Created($"/sites/{created.Id}", created);
         });
     }
