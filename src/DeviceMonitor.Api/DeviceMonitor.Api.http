@@ -6,8 +6,9 @@ POST {{host}}/devices
 Content-Type: application/json
 
 {
+  "id": 99,
   "name": "Bedroom sensor",
-  "serialNumber": "ESP-0002",
+  "serialNumber": "ESP-0003",
   "room": "Living room",
   "type": 1,
   "isOnline": true,
@@ -20,7 +21,7 @@ GET {{host}}/devices
 
 ### GET Request
 
-GET {{host}}/sites
+GET {{host}}/sites/99
 
 ### POST Request
 
@@ -28,9 +29,10 @@ POST {{host}}/sites
 Content-Type: application/json
 
 {
+  "id": 99,
   "name": "Shop",
-  "code": "S-0001",
+  "code": "S-00111",
   "city": "Catania",
   "address": "Via Filippo 123",
-  "is_active": false
+  "isActive": false
 }

@@ -1,4 +1,5 @@
 using DeviceMonitor.Api.Endpoints;
+using DeviceMonitor.Application;
 using DeviceMonitor.Application.Devices;
 using DeviceMonitor.Application.Sites;
 using DeviceMonitor.Infrastructure;
@@ -14,6 +15,7 @@ var builder = WebApplication.CreateBuilder(args);
 builder.Services.AddOpenApi();
 
 builder.Services.AddInfrastructure(builder.Configuration);
+builder.Services.AddApplication();
 
 var app = builder.Build();
 
