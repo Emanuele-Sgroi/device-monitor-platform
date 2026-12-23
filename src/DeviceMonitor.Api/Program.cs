@@ -1,12 +1,6 @@
 using DeviceMonitor.Api.Endpoints;
 using DeviceMonitor.Application;
-using DeviceMonitor.Application.Devices;
-using DeviceMonitor.Application.Sites;
 using DeviceMonitor.Infrastructure;
-using DeviceMonitor.Infrastructure.Devices;
-using DeviceMonitor.Infrastructure.Persistence;
-using DeviceMonitor.Infrastructure.Sites;
-using Microsoft.EntityFrameworkCore;
 
 var builder = WebApplication.CreateBuilder(args);
 
@@ -16,6 +10,7 @@ builder.Services.AddOpenApi();
 
 builder.Services.AddInfrastructure(builder.Configuration);
 builder.Services.AddApplication();
+builder.Services.AddValidation();
 
 var app = builder.Build();
 

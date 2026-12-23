@@ -29,10 +29,9 @@ POST {{host}}/sites
 Content-Type: application/json
 
 {
-  "id": 99,
-  "name": "Shop",
-  "code": "S-00111",
-  "city": "Catania",
-  "address": "Via Filippo 123",
-  "isActive": false
+  "name": "Ginevra site",
+  "code": "GVR123",
+  "city": "Ginevra",
+  "address": "123 River Road",
+  "isActive": true
 }
