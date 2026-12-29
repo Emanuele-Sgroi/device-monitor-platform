@@ -1,3 +1,4 @@
+using DeviceMonitor.Application.Common;
 using DeviceMonitor.Domain.Entities;
 
 namespace DeviceMonitor.Application.Sites;
@@ -23,8 +24,14 @@ public class SiteService
         return site is null ? null : SiteResponse.FromEntity(site);
     }
 
-    public async Task<SiteResponse> CreateAsync(CreateSiteRequest request)
+    public async Task<Result<SiteResponse>> CreateAsync(CreateSiteRequest request)
     {
+
+        if (await _repository.NameInSameCityExistsAsync(request.Name, request.City))
+        {
+            return Result<SiteResponse>.Failure(ErrorType.Conflict, $"Site Name {request.Name} already exists in this city: {request.City}.");
+        }
+        
         var site = new Site
         {
             Name = request.Name,
@@ -33,8 +40,9 @@ public class SiteService
             Address = request.Address,
             IsActive = true
         };
-
+        
         var created = await _repository.AddAsync(site);
-        return SiteResponse.FromEntity(created);
+        
+        return Result<SiteResponse>.Success(SiteResponse.FromEntity(created));
     }
 }

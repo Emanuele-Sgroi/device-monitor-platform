@@ -21,8 +21,11 @@ public static class SiteEndpoints
 
         group.MapPost("/", async (CreateSiteRequest request, SiteService service) =>
         {
-            var created = await service.CreateAsync(request);
-            return Results.Created($"/sites/{created.Id}", created);
+            var result = await service.CreateAsync(request);
+            
+            return result.Value is null
+                ? result.Error!.ToProblem()
+                : Results.Created($"/sites/{result.Value.Id}", result.Value);
         });
     }
 }

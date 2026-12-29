@@ -21,8 +21,10 @@ public static class DeviceEndpoints
 
         group.MapPost("/", async (CreateDeviceRequest request, DeviceService service) =>
         {
-            var created = await service.CreateAsync(request);
-            return Results.Created($"/devices/{created.Id}", created);
+            var result = await service.CreateAsync(request);
+            return result.Value is null
+                ? result.Error!.ToProblem()
+                : Results.Created($"/devices/{result.Value.Id}", result.Value);
         });
     }
 }
