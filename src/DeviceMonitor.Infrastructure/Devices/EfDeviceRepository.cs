@@ -36,4 +36,9 @@ public class EfDeviceRepository : IDeviceRepository
         await _context.SaveChangesAsync();
         return device;
     }
+
+    public async Task<bool> SerialNumberExistsAsync(string serialNumber)
+    {
+        return await _context.Devices.AnyAsync(d => d.SerialNumber == serialNumber);
+    }
 }

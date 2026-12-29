@@ -37,4 +37,18 @@ public class EfSiteRepository : ISiteRepository
         await _context.SaveChangesAsync();
         return site;
     }
+
+    public async Task<bool> NameInSameCityExistsAsync(string name, string city)
+    {
+        return await _context.Sites.AnyAsync(s => s.Name == name && s.City == city);
+    }
+
+    public async Task<string?> GetLastCodeAsync(string prefix)
+    {
+        return await _context.Sites
+            .Where(s => s.Code.StartsWith(prefix))
+            .OrderByDescending(s => s.Code)
+            .Select(s => s.Code)
+            .FirstOrDefaultAsync();
+    }
 }

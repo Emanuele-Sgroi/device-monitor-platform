@@ -1,5 +1,4 @@
 using DeviceMonitor.Application.Sites;
-using DeviceMonitor.Domain.Entities;
 
 namespace DeviceMonitor.Api.Endpoints;
 
@@ -9,21 +8,24 @@ public static class SiteEndpoints
     {
         var group = app.MapGroup("/sites");
         
-        group.MapGet("/", async (string? city, ISiteRepository repository) =>
+        group.MapGet("/", async (string? city, SiteService service) =>
         {
-            return await repository.GetAllAsync(city);
+            return await service.GetAllAsync(city);
         });
 
-        group.MapGet("/{id:int}", async (int id, ISiteRepository repository) =>
+        group.MapGet("/{id:int}", async (int id, SiteService service) =>
         {
-            var site = await repository.GetByIdAsync(id);
+            var site = await service.GetByIdAsync(id);
             return site is null ? Results.NotFound() : Results.Ok(site);
         });
 
-        group.MapPost("/", async (Site site, ISiteRepository repository) =>
+        group.MapPost("/", async (CreateSiteRequest request, SiteService service) =>
         {
-            var created = await repository.AddAsync(site);
-            return Results.Created($"/sites/{created.Id}", created);
+            var result = await service.CreateAsync(request);
+            
+            return result.Value is null
+                ? result.Error!.ToProblem()
+                : Results.Created($"/sites/{result.Value.Id}", result.Value);
         });
     }
 }

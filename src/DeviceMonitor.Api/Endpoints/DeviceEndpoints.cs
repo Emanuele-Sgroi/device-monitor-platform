@@ -1,5 +1,4 @@
 using DeviceMonitor.Application.Devices;
-using DeviceMonitor.Domain.Entities;
 
 namespace DeviceMonitor.Api.Endpoints;
 
@@ -9,21 +8,23 @@ public static class DeviceEndpoints
     {
         var group = app.MapGroup("/devices");
 
-        group.MapGet("/", async (bool? online, IDeviceRepository repository) =>
+        group.MapGet("/", async (bool? online, DeviceService service) =>
         {
-            return await repository.GetAllAsync(online);
+            return await service.GetAllAsync(online);
         });
 
-        group.MapGet("/{id:int}", async (int id, IDeviceRepository repository) =>
+        group.MapGet("/{id:int}", async (int id, DeviceService service) =>
         {
-            var device = await repository.GetByIdAsync(id);
+            var device = await service.GetByIdAsync(id);
             return device is null ? Results.NotFound() : Results.Ok(device);
         });
 
-        group.MapPost("/", async (Device device, IDeviceRepository repository) =>
+        group.MapPost("/", async (CreateDeviceRequest request, DeviceService service) =>
         {
-            var created = await repository.AddAsync(device);
-            return Results.Created($"/devices/{created.Id}", created);
+            var result = await service.CreateAsync(request);
+            return result.Value is null
+                ? result.Error!.ToProblem()
+                : Results.Created($"/devices/{result.Value.Id}", result.Value);
         });
     }
 }
