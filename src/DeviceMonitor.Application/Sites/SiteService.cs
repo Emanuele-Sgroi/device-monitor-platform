@@ -35,7 +35,7 @@ public class SiteService
         var site = new Site
         {
             Name = request.Name,
-            Code = request.Code,
+            Code = await GenerateCodeAsync(request.City),
             City = request.City,
             Address = request.Address,
             IsActive = true
@@ -44,5 +44,15 @@ public class SiteService
         var created = await _repository.AddAsync(site);
         
         return Result<SiteResponse>.Success(SiteResponse.FromEntity(created));
+    }
+
+    private async Task<string> GenerateCodeAsync(string city)
+    {
+        var letters = new string(city.Where(char.IsLetter).Take(3).ToArray());
+        var prefix = $"{letters.ToUpperInvariant()}-";
+        var lastCode = await _repository.GetLastCodeAsync(prefix);
+        var lastNumber = lastCode is null ? 0 : int.Parse(lastCode[prefix.Length..]);
+        
+        return $"{prefix}{lastNumber + 1:D3}";
     }
 }

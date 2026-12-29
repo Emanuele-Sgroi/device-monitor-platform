@@ -8,4 +8,5 @@ public interface ISiteRepository
     Task<Site?> GetByIdAsync(int id);
     Task<Site> AddAsync(Site site);
     Task<bool> NameInSameCityExistsAsync(string name, string city);
+    Task<string?> GetLastCodeAsync(string prefix);
 }

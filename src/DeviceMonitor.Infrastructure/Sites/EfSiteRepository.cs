@@ -42,4 +42,13 @@ public class EfSiteRepository : ISiteRepository
     {
         return await _context.Sites.AnyAsync(s => s.Name == name && s.City == city);
     }
+
+    public async Task<string?> GetLastCodeAsync(string prefix)
+    {
+        return await _context.Sites
+            .Where(s => s.Code.StartsWith(prefix))
+            .OrderByDescending(s => s.Code)
+            .Select(s => s.Code)
+            .FirstOrDefaultAsync();
+    }
 }

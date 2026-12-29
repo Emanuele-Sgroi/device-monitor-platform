@@ -6,10 +6,9 @@ POST {{host}}/devices
 Content-Type: application/json
 
 {
-  "id": 99,
-  "name": "Bedroom sensor",
-  "serialNumber": "ESP-0003",
-  "room": "Living room",
+  "name": "",
+  "serialNumber": "",
+  "room": "",
   "type": 1,
   "isOnline": true,
   "siteId": 1
@@ -29,34 +28,10 @@ POST {{host}}/sites
 Content-Type: application/json
 
 {
-  "siteId": 99,
-  "name": "Ginevra site",
-  "code": "GVR123erre",
-  "city": "Ginevra",
-  "address": "123 River Road",
+  "name": "",
+  "code": "",
+  "city": "",
+  "address": "",
   "isActive": true
 }
 
-### Rule: same name in the same city → 409
-
-POST {{host}}/sites
-Content-Type: application/json
-
-{
-  "name": "Warehouse",
-  "code": "TEST-001",
-  "city": "Randazzo",
-  "address": "Via Test 1"
-}
-
-### Rule: same name in a different city → 201
-
-POST {{host}}/sites
-Content-Type: application/json
-
-{
-  "name": "Warehouse",
-  "code": "TEST-002",
-  "city": "Milan",
-  "address": "Via Test 2"
-}
